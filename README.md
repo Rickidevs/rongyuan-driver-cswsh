@@ -28,6 +28,8 @@ The driver runs a gRPC-web server on `127.0.0.1:3814` with `Access-Control-Allow
 
 No token. No nonce. No origin check. Nothing.
 
+The driver is an Electron app that **runs in the background** as a system tray application. Most users launch it once to configure their keyboard and leave it running - or it starts automatically on boot. As long as the driver process is alive, the gRPC server on port 3814 is listening and accepting unauthenticated requests from any origin. The user doesn't need to have the driver window open - the background process is enough.
+
 ## What can an attacker do?
 
 | Attack | What happens |
