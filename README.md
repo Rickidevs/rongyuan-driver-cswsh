@@ -18,6 +18,10 @@
   <img src="https://img.shields.io/badge/CVE-PENDING-orange?style=flat-square" alt="CVE"/>
 </p>
 
+<p align="center">
+  <b>Full technical report (PDF):</b> <a href="report/RongYuan_CSWSH_Report.pdf">report/RongYuan_CSWSH_Report.pdf</a>
+</p>
+
 ---
 
 ## What is this?
