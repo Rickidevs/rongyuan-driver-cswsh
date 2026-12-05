@@ -95,12 +95,13 @@ Demonstrated: visiting a webpage remaps the Enter key to open `cmd.exe` on Windo
 - 64-byte feature reports via vendor-specific HID interface (usage page 0xFFFF)
 - Checksum modes: BIT7 (byte[7] = 0xFF - sum(bytes[0:7])), BIT8, NONE
 - Key commands:
-  - `0x04` SET_LEDPARAM — change RGB lighting
-  - `0x09` SET_KEYMATRIX — write full key matrix (9 pages)
-  - `0x0A` SET_KEYENABLE — per-key config (remap, macro bind)
-  - `0x0B` WRITE_MACRO — write macro data (multi-page, 56 bytes/page)
-  - `0x10` SET_KEYENABLE_SIMPLE — single-key remap
-  - `0x13` SET_KEYMATRIX_SIMPLE — single-key matrix write
+  - `0x04` FEA_CMD_SET_LEDPARAM — change RGB lighting (in some device tables `0x04` is FEA_CMD_SET_REPORT)
+  - `0x09` FEA_CMD_SET_KEYMATRIX — write full key matrix (9 pages)
+  - `0x0A` FEA_CMD_SET_KEYENABLE — per-key config (remap, macro bind)
+  - `0x0B` FEA_CMD_SET_MACRO — write macro data (multi-page, 56 bytes/page)
+  - `0x10` FEA_CMD_SET_FN — used in the PoC key remap
+  - `0x13` FEA_CMD_SET_KEYMATRIX_SIMPLE — single-key matrix write
+  - Names are the driver's own `FEA_CMD_*` constants; the driver has several command tables for different device families, and the same code can mean different things in different tables.
 
 ### Attack Chain (PoC)
 1. Web page → gRPC-web POST to `127.0.0.1:3814` (server reflects the page's Origin)

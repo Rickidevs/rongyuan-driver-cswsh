@@ -134,12 +134,14 @@ The driver's device database has **2507 profiles** across **283 brands**. Here a
 
 | Cmd | Name | What it does |
 |-----|------|-------------|
-| `0x04` | SET_LEDPARAM | Change RGB lighting |
-| `0x09` | SET_KEYMATRIX | Write full key matrix (9 pages) |
-| `0x0A` | SET_KEYENABLE | Per-key config, macro binding |
-| `0x0B` | WRITE_MACRO | Write macro data (56 bytes/page) |
-| `0x10` | SET_KEYENABLE_SIMPLE | Single-key remap |
-| `0x13` | SET_KEYMATRIX_SIMPLE | Single-key matrix write |
+| `0x04` | FEA_CMD_SET_LEDPARAM | Change RGB lighting (in some device tables `0x04` is `FEA_CMD_SET_REPORT`) |
+| `0x09` | FEA_CMD_SET_KEYMATRIX | Write full key matrix (9 pages) |
+| `0x0A` | FEA_CMD_SET_KEYENABLE | Per-key config, macro binding |
+| `0x0B` | FEA_CMD_SET_MACRO | Write macro data (56 bytes/page) |
+| `0x10` | FEA_CMD_SET_FN | Used in the PoC key remap |
+| `0x13` | FEA_CMD_SET_KEYMATRIX_SIMPLE | Single-key matrix write |
+
+Names are the driver's own `FEA_CMD_*` constants. The driver contains several command tables for different device families, and the same code can mean different things in different tables.
 
 ### Macro Format
 
