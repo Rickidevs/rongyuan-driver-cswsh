@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Rick Sanchez" width="200" src="rick.svg"/>
+  <img alt="logo" width="180" src="logo.svg"/>
 </p>
 
 <h1 align="center">RongYuan Keyboard Driver CSWSH</h1>
@@ -24,7 +24,9 @@
 
 **Shenzhen RongYuan Technology** is the OEM/ODM behind a unified Electron-based keyboard driver shipped under **283 different brand names** - Akko, Epomaker, AttackShark, MonsGeek, YUNZII, Fantech, Darmoshark, AJAZZ, and hundreds more.
 
-The driver runs a gRPC-web server on `127.0.0.1:3814` with `Access-Control-Allow-Origin: *` and absolutely no authentication. That means any website you visit can talk directly to your keyboard firmware.
+The driver runs a gRPC-web server on `127.0.0.1:3814` that copies whatever `Origin` a request comes from into `Access-Control-Allow-Origin`, adds `Access-Control-Allow-Credentials: true`, and asks for absolutely no authentication. That means any website you visit can talk directly to your keyboard firmware.
+
+> **Correction:** an earlier version of this README said the server returns `Access-Control-Allow-Origin: *`. That came from our own Linux re-implementation, not from the vendor driver. Testing the original driver on Windows shows it **reflects any Origin** (e.g. `https://example.com`) with `Access-Control-Allow-Credentials: true` and `Access-Control-Max-Age: 86400`.
 
 No token. No nonce. No origin check. Nothing.
 
@@ -68,7 +70,7 @@ Open `http://localhost:8888` while the keyboard driver is running.
 ## Attack Flow
 
 ```
-┌──────────────┐     HTTP POST (CORS: *)     ┌──────────────────┐
+┌──────────────┐ HTTP POST (CORS: reflected) ┌──────────────────┐
 │              │ ──────────────────────────── │                  │
 │  Malicious   │   gRPC-web on 127.0.0.1     │  RongYuan Driver │
 │  Website     │       :3814                  │  (Electron App)  │
@@ -123,7 +125,7 @@ The driver's device database has **2507 profiles** across **283 brands**. Here a
 | Endpoint | `http://127.0.0.1:3814` |
 | Protocol | gRPC-web-text (base64 protobuf over HTTP) |
 | Service | `driver.DriverGrpc` |
-| CORS | `Access-Control-Allow-Origin: *` |
+| CORS | `Access-Control-Allow-Origin` = request Origin, `Access-Control-Allow-Credentials: true` |
 | Auth | None |
 
 ### HID Commands
@@ -186,7 +188,7 @@ Key remapping is **software-based** - the Electron app hooks keyboard input and 
 
 Recommendations for the vendor:
 
-1. **Kill the CORS wildcard** - don't set `Access-Control-Allow-Origin: *` on a localhost service that talks to hardware. Reject cross-origin requests or use a strict allowlist
+1. **Stop reflecting Origin** - don't copy the request Origin into `Access-Control-Allow-Origin` on a localhost service that talks to hardware. Reject cross-origin requests or use a strict allowlist
 2. **Add authentication** - per-session token or nonce that the legitimate UI knows but external websites can't guess
 3. **Validate Origin** - check the Origin header and reject anything that isn't the driver's own UI
 4. **Gate dangerous commands** - require user confirmation for macro writes and key remaps

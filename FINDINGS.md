@@ -16,12 +16,15 @@
 ## Vulnerability Summary
 The driver runs a gRPC-web server on `127.0.0.1:3814` with:
 1. **No authentication** — any process can send commands
-2. **CORS wildcard** — `Access-Control-Allow-Origin: *` allows any website to call the driver
+2. **Origin reflection** — the request `Origin` is copied into `Access-Control-Allow-Origin` together with `Access-Control-Allow-Credentials: true`, so any website can call the driver (verified on Windows with `https://example.com`; `Access-Control-Max-Age: 86400`)
+
+> Earlier versions of this document said `Access-Control-Allow-Origin: *`. That value came from our own Linux re-implementation of the service, not from the vendor driver, and has been corrected.
+
 3. **No Origin validation** — no allowlist, no token, no nonce
 4. **Full HID access** — the gRPC API exposes raw HID feature report read/write to the keyboard firmware
 
 **CWE IDs:**
-- CWE-942: Overly Permissive Cross-domain Whitelist (CORS `*`)
+- CWE-942: Overly Permissive Cross-domain Whitelist (Origin reflection)
 - CWE-306: Missing Authentication for Critical Function
 - CWE-862: Missing Authorization
 
@@ -100,7 +103,7 @@ Demonstrated: visiting a webpage remaps the Enter key to open `cmd.exe` on Windo
   - `0x13` SET_KEYMATRIX_SIMPLE — single-key matrix write
 
 ### Attack Chain (PoC)
-1. Web page → gRPC-web POST to `127.0.0.1:3814` (CORS allows `*`)
+1. Web page → gRPC-web POST to `127.0.0.1:3814` (server reflects the page's Origin)
 2. `watchDevList` → enumerate connected keyboards
 3. `sendMsg` with `0x0B` → write macro (Win+R → "cmd" → Enter)
 4. `sendMsg` with `0x0A`/`0x10` → remap Enter key to trigger macro
