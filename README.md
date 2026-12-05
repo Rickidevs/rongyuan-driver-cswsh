@@ -1,6 +1,3 @@
-<p align="center">
-  <img alt="logo" width="180" src="logo.svg"/>
-</p>
 
 <h1 align="center">RongYuan Keyboard Driver CSWSH</h1>
 
@@ -8,14 +5,6 @@
   <b>Cross-Site WebSocket Hijacking in the RongYuan Unified Keyboard Driver</b><br>
   Any website can inject macros, remap keys and execute commands on your machine - just by you visiting a page.<br><br>
   283 brands. 2507 devices. Zero authentication.<br>
-  <i>Wubba lubba dub dub!</i>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/CWE--942-CORS%20Misconfiguration-critical?style=flat-square" alt="CWE-942"/>
-  <img src="https://img.shields.io/badge/CWE--306-Missing%20Auth-critical?style=flat-square" alt="CWE-306"/>
-  <img src="https://img.shields.io/badge/CWE--862-Missing%20Authz-critical?style=flat-square" alt="CWE-862"/>
-  <img src="https://img.shields.io/badge/CVE-PENDING-orange?style=flat-square" alt="CVE"/>
 </p>
 
 <p align="center">
