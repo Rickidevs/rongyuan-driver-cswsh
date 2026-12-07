@@ -1,5 +1,3 @@
-# CSWSH Vulnerability — RongYuan Tech Keyboard/Mouse Driver
-
 ## Vendor
 **Shenzhen RongYuan Technology Co., Ltd.** (深圳市榕源科技有限公司)
 - Domains: `rongyuan.tech`, `qmk.top`
